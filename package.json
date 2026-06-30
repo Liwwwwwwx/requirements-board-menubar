@@ -1,0 +1,26 @@
+{
+  "name": "ai-usage-menubar",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI 用量 macOS 菜单栏应用",
+  "workspaces": [
+    "menubar",
+    "menubar/backend"
+  ],
+  "scripts": {
+    "install:all": "npm install",
+    "dev": "menubar/scripts/dev.sh",
+    "build": "cd menubar && npm run build",
+    "build:tauri": "cd menubar && npm run tauri build -- --debug",
+    "start": "menubar/scripts/start-all.sh"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "menubar",
+    "tauri",
+    "ai-usage"
+  ],
+  "license": "MIT"
+}

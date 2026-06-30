@@ -1,0 +1,293 @@
+:root {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro SC", "Helvetica Neue", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #1f2937;
+  -webkit-font-smoothing: antialiased;
+  color-scheme: light dark;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  /* NSWindow 有 backgroundColor，这里让 body 完全透明让 vibrancy 透出 */
+  background: transparent;
+}
+
+.menubar-shell {
+  width: 320px;
+  height: 360px;
+  /* macOS 14+ Safari/Chrome 支持 backdrop-filter；NSWindow transparent 时
+     webview 自己渲染模糊背景，模拟毛玻璃 */
+  background-color: rgba(255, 255, 255, 0.55);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  backdrop-filter: blur(28px) saturate(180%);
+  border-radius: 14px;
+  padding: 11px;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: 7px;
+  color: #1f2937;
+  overflow: hidden;
+}
+
+@media (prefers-color-scheme: dark) {
+  .menubar-shell {
+    background-color: rgba(30, 41, 59, 0.55);
+    color: #f1f5f9;
+  }
+  .menubar-card {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.14);
+  }
+  .menubar-card-head strong,
+  .menubar-card-balance strong { color: #f8fafc; }
+  .menubar-band-chip { background: rgba(255, 255, 255, 0.08); }
+  .menubar-card-daily b,
+  .menubar-band-chip.ok strong { color: #f8fafc; }
+  .menubar-band-chip.warning strong { color: #fbbf24; }
+  .menubar-band-chip span,
+  .menubar-band-chip small,
+  .menubar-card-daily span { color: #64748b; }
+  .menubar-foot { color: #94a3b8; }
+  .menubar-foot a {
+    background: rgba(255, 255, 255, 0.08);
+    color: #cbd5e1;
+  }
+  .menubar-refresh {
+    background: rgba(255, 255, 255, 0.1);
+    color: #cbd5e1;
+    border-color: rgba(255, 255, 255, 0.18);
+  }
+  .menubar-sync-error {
+    background: rgba(127, 29, 29, 0.28);
+    color: #fecaca;
+  }
+  .menubar-eyebrow { color: #94a3b8; }
+  .menubar-head strong { color: #f1f5f9; }
+  .menubar-card-sync { color: #64748b; }
+}
+
+.menubar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.menubar-eyebrow {
+  display: block;
+  color: #64748b;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 1px;
+}
+
+.menubar-head strong {
+  font-size: 12px;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.menubar-refresh {
+  appearance: none;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: rgba(255, 255, 255, 0.85);
+  color: #475569;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 10.5px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.menubar-refresh:hover:not(:disabled) { background: #fff; color: #1f2937; }
+.menubar-refresh:disabled { opacity: 0.6; cursor: default; }
+
+.menubar-error {
+  border: 1px solid #fecaca;
+  background: rgba(254, 226, 226, 0.75);
+  color: #b91c1c;
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 11.5px;
+}
+.menubar-error strong { display: block; font-size: 12px; margin-bottom: 3px; }
+.menubar-error p { margin: 0 0 4px; }
+.menubar-error code {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid #fecaca;
+  border-radius: 5px;
+  padding: 1px 6px;
+  font-size: 10.5px;
+  color: #7f1d1d;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+.menubar-sync-error {
+  border-radius: 8px;
+  background: rgba(254, 226, 226, 0.85);
+  color: #991b1b;
+  font-size: 10.5px;
+  padding: 5px 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.menubar-cards {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.menubar-card {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 10px;
+  padding: 9px 10px;
+  display: grid;
+  gap: 8px;
+}
+
+.menubar-card.risk-warning { border-color: #fcd34d; }
+
+.menubar-card-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.menubar-card-head strong {
+  font-size: 12px;
+  color: #0f172a;
+  font-weight: 600;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.menubar-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  flex: 0 0 auto;
+}
+.dot-kimi { background: #22c55e; }
+.dot-minimax { background: #f97316; }
+.dot-deepseek { background: #2563eb; }
+
+.menubar-pill {
+  margin-left: auto;
+  font-size: 9.5px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-weight: 500;
+}
+.menubar-pill.warn { background: #fef3c7; color: #b45309; }
+.menubar-pill.muted { background: #e2e8f0; color: #64748b; }
+
+.menubar-card-sync {
+  margin-left: auto;
+  color: #94a3b8;
+  font-size: 10px;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  flex: 0 0 auto;
+}
+
+.menubar-card-bands {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.menubar-band-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: #94a3b8;
+  font-size: 11.5px;
+  padding: 4px 0;
+}
+
+.menubar-band-chip {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  border-radius: 7px;
+  background: rgba(15, 23, 42, 0.05);
+  padding: 5px 7px;
+}
+.menubar-band-chip span {
+  color: #475569;
+  font-size: 10.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.menubar-band-chip strong {
+  font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  margin-left: auto;
+}
+.menubar-band-chip.ok strong { color: #0f172a; }
+.menubar-band-chip.warning strong { color: #d97706; }
+.menubar-band-chip small {
+  color: #94a3b8;
+  font-size: 9px;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  white-space: nowrap;
+}
+
+.menubar-card-balance {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.menubar-card-balance strong {
+  color: #059669;
+  font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.menubar-card-daily {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  color: #94a3b8;
+  font-size: 11px;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+}
+.menubar-card-daily.in-bands {
+  grid-column: 1 / -1;
+  border-top: 0;
+  padding-top: 0;
+  margin-top: -1px;
+  justify-content: space-between;
+  width: 100%;
+}
+.menubar-card-daily b {
+  color: #0f172a;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.menubar-foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  color: #94a3b8;
+  font-size: 10.5px;
+  border-top: 1px solid rgba(15, 23, 42, 0.06);
+  padding-top: 6px;
+}
